@@ -1,0 +1,162 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title> FJU Night — AMOR</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Reset and base */
+:root { --bg1:#081426; --bg2:#012a52; --accent:#ff6b35; --card:#ffffff; --muted:#cbd5e1; }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,var(--bg1),var(--bg2)); color:#fff}
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+.block{width:min(920px,96vw);background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.5);padding:40px;position:relative;overflow:hidden}/* Invitation stage */ .invitation-stage{display:flex;align-items:center;justify-content:center;min-height:360px;position:relative} .envelope{width:260px;height:170px;background:linear-gradient(180deg,#f1f3f5,#e6eef9);border-radius:10px;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(2,6,23,0.6);transform-origin:center;transition:transform .4s} .envelope:focus{outline:3px solid rgba(255,255,255,0.12)} .envelope .body{position:absolute;inset:0;border-radius:10px;background:linear-gradient(180deg,#fff,#f8fafc);z-index:1} .envelope .flap{position:absolute;top:0;left:0;width:100%;height:55%;background:linear-gradient(180deg,#ff6b35,#ff9a68);border-top-left-radius:10px;border-top-right-radius:10px;z-index:3;transform-origin:top center;backface-visibility:hidden;transition:transform .7s cubic-bezier(.2,.9,.3,1)} .envelope .letter{position:absolute;top:12%;left:8%;width:84%;height:76%;background:white;border-radius:6px;padding:16px;z-index:2;box-shadow:0 8px 18px rgba(2,6,23,0.2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#08263b;transform:translateY(0);transition:transform .7s cubic-bezier(.2,.9,.3,1),opacity .3s} .envelope .letter h2{margin:0;font-size:20px;color:var(--bg1)} .envelope .letter p{margin:6px 0 0;font-size:13px;color:#0b3a52}
+
+/* float animation */ @keyframes float {0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}} .envelope{animation:float 3s ease-in-out infinite}
+
+/* Open state */ .envelope.open{transform:translateY(-6px) scale(1.02)} .envelope.open .flap{transform:rotateX(-180deg)} .envelope.open .letter{transform:translateY(-55%) scale(1.12)}
+
+/* Blog/content */ .blog{position:relative;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;pointer-events:none} .blog.show{opacity:1;transform:translateY(0);pointer-events:auto} .blog .header{display:flex;gap:16px;align-items:center} .blog .title{font-size:28px;color:#fff;margin:0} .blog .subtitle{color:var(--muted);margin:4px 0 0;font-weight:500} .poster{width:100%;max-height:360px;object-fit:cover;border-radius:10px;margin-top:18px;border:6px solid rgba(255,255,255,0.03);box-shadow:0 8px 20px rgba(2,6,23,0.45)}
+
+/* details */ .details{margin-top:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:16px;border-radius:10px} .details h3{margin:0 0 8px 0;color:#fff} .details p{margin:6px 0;color:#cbd5e1;line-height:1.5} .badge{display:inline-block;background:rgba(255,255,255,0.06);color:#fff;padding:8px 10px;border-radius:999px;font-weight:600;margin-right:8px} .actions{display:flex;gap:12px;margin-top:14px} .btn{background:var(--accent);border:none;color:white;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer} .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.08)}
+
+.back{position:absolute;right:20px;top:20px;background:transparent;border:none;color:#fff;font-weight:600;cursor:pointer;opacity:0.9}
+
+.note{font-size:13px;color:#f8eded;background:linear-gradient(90deg,rgba(255,107,53,0.08),transparent);padding:8px;border-radius:8px;margin-top:12px}
+
+/* responsive */ @media (max-width:600px){.envelope{width:220px;height:150px}.block{padding:24px}} </style>
+
+</head>
+<body>
+<div class="page">
+  <div class="block" id="block">
+    <button class="back" id="backBtn" aria-hidden="true" style="display:none;">Voltar</button><div class="invitation-stage" id="stage">
+  <div class="envelope" id="envelope" tabindex="0" role="button" aria-pressed="false" aria-label="Abrir o convite">
+    <div class="flap" aria-hidden="true"></div>
+    <div class="body" aria-hidden="true"></div>
+    <div class="letter" aria-hidden="true">
+      <div class="letter-content">
+        <h2>FJU Night</h2>
+        <p>Clique para abrir o convite</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="blog" id="blog" aria-hidden="true">
+  <div class="header">
+    <div>
+      <h1 class="title">Vigília — FJU Night</h1>
+      <div class="subtitle">15 de agosto — 23:00 às 05:00</div>
+    </div>
+  </div>
+
+  <!-- Substitua "poster.jpg" pela sua imagem real (arraste para a mesma pasta do arquivo) -->
+  <img src="poster.jpg" alt="Carta da Vigília fju Night" class="poster">
+
+  <section class="details" aria-label="Detalhes do evento">
+    <h3>Informações importantes</h3>
+    <p><span class="badge">Local</span>Igreja Universal — Jaboatão Centro</p>
+    <p><span class="badge">Data</span>15 de agosto — Sexta-feira</p>
+    <p><span class="badge">Horário</span>Início: 23:00 — Término: 05:00</p>
+    <p><span class="badge">Transporte</span>Teremos ônibus <strong>gratuito (ida e volta)</strong>. Saída do ponto de encontro na Igreja Universal de Jaboatão Centro às <strong>20:30</strong>. Por favor chegue com 10 minutos de antecedência.</p>
+    <p><span class="badge">Observações</span>Você pode vir à vontade — roupas leves e calções são bem-vindos. Se quiser, traga algo para compartilhar (lanche leve). A passagem é gratuita.</p>
+
+    <div class="note" role="note">
+      Importante: a vigília é um momento de oração e atenção.
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="shareBtn">Compartilhar convite</button>
+      <button class="btn secondary" id="directionsBtn">Como chegar</button>
+    </div>
+  </section>
+</main>
+
+  </div>
+</div><script>
+/*
+ Instruções rápidas:
+ - Substitua 'poster.jpg' pela imagem que você enviou (mesma pasta).
+ - Ao clicar no envelope, ele abre com animação e apresenta a interface do blog.
+ - Sem som, só animação.
+*/
+
+// elementos
+const envelope = document.getElementById('envelope');
+const blog = document.getElementById('blog');
+const backBtn = document.getElementById('backBtn');
+const shareBtn = document.getElementById('shareBtn');
+const directionsBtn = document.getElementById('directionsBtn');
+
+function openInvite() {
+  if(envelope.classList.contains('open')) return;
+  envelope.classList.add('open');
+  envelope.setAttribute('aria-pressed','true');
+  // depois da animação da carta, mostra o blog
+  setTimeout(()=> {
+    blog.classList.add('show');
+    blog.setAttribute('aria-hidden','false');
+    backBtn.style.display='inline';
+    backBtn.setAttribute('aria-hidden','false');
+    // opcional: desloca foco para o conteúdo
+    document.querySelector('.title')?.focus?.();
+  },700);
+}
+
+// volta ao estado inicial
+function closeInvite() {
+  blog.classList.remove('show');
+  blog.setAttribute('aria-hidden','true');
+  backBtn.style.display='none';
+  backBtn.setAttribute('aria-hidden','true');
+  envelope.classList.remove('open');
+  envelope.setAttribute('aria-pressed','false');
+  envelope.focus();
+}
+
+envelope.addEventListener('click', openInvite);
+envelope.addEventListener('keydown', (e)=> {
+  if(e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openInvite();
+  }
+});
+
+backBtn.addEventListener('click', closeInvite);
+
+// compartilhar (usa Web Share API se disponível)
+shareBtn.addEventListener('click', async ()=>{
+  const shareData = {
+    title: 'Vigília do amor — 15 de agosto',
+    text: 'Vem participar da vigília FJU Night! Ônibus gratuito, saída 20:30 da Igreja Universal de Jaboatão Centro.',
+    url: location.href
+  };
+  if(navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch(err){
+      alert('Não foi possível compartilhar.');
+    }
+  } else {
+    // fallback: copia para a área de transferência
+    try {
+      await navigator.clipboard.writeText(`${shareData.title} - ${shareData.text} ${shareData.url}`);
+      alert('Link copiado para a área de transferência!');
+    } catch(err){
+      alert('Seu navegador não suporta compartilhamento automático. Copie o link manualmente.');
+    }
+  }
+});
+
+// direções: abre Google Maps em nova aba (abre com pesquisa)
+directionsBtn.addEventListener('click', ()=>{
+  const query = encodeURIComponent('Igreja Universal Jaboatão Centro');
+  const url = `https://www.google.com/maps/search/?api=1&query=${query}`;
+  window.open(url,'_blank');
+});
+
+</script></body>
+</html>
